@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>75-Item Answer Sheet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .sheet {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .column {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      background: #fafafa;
+    }
+
+    .question {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .question-number {
+      width: 35px;
+      font-weight: bold;
+    }
+
+    .choices {
+      display: flex;
+      gap: 10px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 10px 14px;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      min-width: 55px;
+      min-height: 55px;
+      background: white;
+      transition: 0.2s;
+      user-select: none;
+    }
+
+    label:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    input[type="radio"] {
+      transform: scale(1.5);
+      cursor: pointer;
+    }
+
+    input[type="radio"]:checked + span {
+      font-weight: bold;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 0 10px;
+      transition: 0.2s;
+    }
+
+    .submit-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .submit-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .reset-btn {
+      background: #dc2626;
+      color: white;
+    }
+
+    .reset-btn:hover {
+      background: #b91c1c;
+    }
+
+    .result {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #111827;
+      padding: 20px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      display: none;
+    }
+
+    .answer-key {
+      margin-top: 30px;
+      background: #f9fafb;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    .answer-key h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .answer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .question {
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .choices {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      label {
+        min-width: 65px;
+        min-height: 65px;
+        font-size: 20px;
+      }
+
+      .question-number {
+        width: 100%;
+        font-size: 18px;
+        margin-bottom: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>PSAD Multiple Choice Answer Sheet</h1>
+    <p>Select your answers and click Submit to see your score.</p>
+
+    <div class="sheet" id="sheet"></div>
+
+    <div class="buttons">
+      <button class="submit-btn" onclick="checkAnswers()">Submit Answers</button>
+      <button class="reset-btn" onclick="resetAnswers()">Reset</button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <div class="answer-key">
+      <h2>Answer Key (Editable in JavaScript)</h2>
+      <div class="answer-list" id="answerKeyDisplay"></div>
+    </div>
+  </div>
+
+  <script>
+    const totalQuestions = 75;
+
+    // CHANGE THE ANSWERS HERE
+    const answerKey = [
+      'A','B','C','D','A','B','C','D','A','B',
+      'C','D','A','B','C','D','A','B','C','D',
+      'A','B','C','D','A','B','C','D','A','B',
+      'C','D','A','B','C','D','A','B','C','D',
+      'A','B','C','D','A','B','C','D','A','B',
+      'C','D','A','B','C','D','A','B','C','D',
+      'A','B','C','D','A','B','C','D','A','B',
+      'C','D','A','B','C'
+    ];
+
+    const sheet = document.getElementById('sheet');
+
+    // Create 2 columns
+    for (let col = 0; col < 2; col++) {
+      const column = document.createElement('div');
+      column.className = 'column';
+
+      let start = col * 38 + 1;
+      let end = Math.min(start + 37, totalQuestions);
+
+      for (let i = start; i <= end; i++) {
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'question';
+
+        questionDiv.innerHTML = `
+          <div class="question-number">${i}.</div>
+          <div class="choices">
+            <label><input type="radio" name="q${i}" value="A"> <span>A</span></label>
+            <label><input type="radio" name="q${i}" value="B"> <span>B</span></label>
+            <label><input type="radio" name="q${i}" value="C"> <span>C</span></label>
+            <label><input type="radio" name="q${i}" value="D"> <span>D</span></label>
+            <label><input type="radio" name="q${i}" value="E"> <span>E</span></label>
+          </div>
+        `;
+
+        column.appendChild(questionDiv);
+      }
+
+      sheet.appendChild(column);
+    }
+
+    function checkAnswers() {
+      let score = 0;
+      let answered = 0;
+
+      for (let i = 1; i <= totalQuestions; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+
+        if (selected) {
+          answered++;
+
+          if (selected.value === answerKey[i - 1]) {
+            score++;
+          }
+        }
+      }
+
+      const percentage = ((score / totalQuestions) * 100).toFixed(2);
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `
+        You scored <strong>${score}</strong> out of <strong>${totalQuestions}</strong><br>
+        Percentage: <strong>${percentage}%</strong><br>
+        Answered: <strong>${answered}</strong> / ${totalQuestions}
+      `;
+
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
+
+    function resetAnswers() {
+      const inputs = document.querySelectorAll('input[type="radio"]');
+      inputs.forEach(input => input.checked = false);
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.style.display = 'none';
+    }
+
+    // Display Answer Key
+    const answerKeyDisplay = document.getElementById('answerKeyDisplay');
+
+    answerKey.forEach((answer, index) => {
+      const item = document.createElement('div');
+      item.textContent = `${index + 1}. ${answer}`;
+      answerKeyDisplay.appendChild(item);
+    });
+  </script>
+
+</body>
+</html>
