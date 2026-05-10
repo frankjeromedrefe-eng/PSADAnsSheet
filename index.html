@@ -195,7 +195,7 @@
 <body>
 
   <div class="container">
-    <h1>75-Item Multiple Choice Answer Sheet</h1>
+    <h1>PSAD - November 2021 (Multiple Choice Answer Sheet)</h1>
     <p>Select your answers and click Submit to see your score.</p>
 
     <div class="sheet" id="sheet"></div>
@@ -210,18 +210,17 @@
   </div>
 
   <script>
-    const totalQuestions = 75;
+    const totalQuestions = 69;
 
     // CHANGE THE ANSWERS HERE
     const answerKey = [
-      'A','B','C','D','A','B','C','D','A','B',
-      'C','D','A','B','C','D','A','B','C','D',
-      'A','B','C','D','A','B','C','D','A','B',
-      'C','D','A','B','C','D','A','B','C','D',
-      'A','B','C','D','A','B','C','D','A','B',
-      'C','D','A','B','C','D','A','B','C','D',
-      'A','B','C','D','A','B','C','D','A','B',
-      'C','D','A','B','C'
+      'A','D','C','B','A','D','A','B','B','D',
+      'A','D','B','A','C','A','D','D','B','D',
+      'A','D','A','C','D','C','A','C','C','B',
+      'A','D','C','D','B','B','C','B','A','A',
+      'D','B','D','C','C','C','C','B','B','D',
+      'B','A','D','B','B','C','D','A','B','D',
+      'C','A','D','B','D','A','A','B','C'
     ];
 
     const sheet = document.getElementById('sheet');
@@ -295,14 +294,7 @@
       resultDiv.style.display = 'none';
     }
 
-    // Display Answer Key
-    const answerKeyDisplay = document.getElementById('answerKeyDisplay');
-
-    answerKey.forEach((answer, index) => {
-      const item = document.createElement('div');
-      item.textContent = `${index + 1}. ${answer}`;
-      answerKeyDisplay.appendChild(item);
-    });
+    
   </script>
 
 </body>
