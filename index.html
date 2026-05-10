@@ -162,7 +162,12 @@
       font-size: 14px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
+      .sheet {
+        grid-template-columns: 1fr;
+      }
+
+@media (max-width: 768px) {
       .question {
         gap: 10px;
         margin-bottom: 16px;
@@ -190,7 +195,7 @@
 <body>
 
   <div class="container">
-    <h1>PSAD Multiple Choice Answer Sheet</h1>
+    <h1>75-Item Multiple Choice Answer Sheet</h1>
     <p>Select your answers and click Submit to see your score.</p>
 
     <div class="sheet" id="sheet"></div>
@@ -201,11 +206,7 @@
     </div>
 
     <div class="result" id="result"></div>
-
-    <div class="answer-key">
-      <h2>Answer Key (Editable in JavaScript)</h2>
-      <div class="answer-list" id="answerKeyDisplay"></div>
-    </div>
+  </div>
   </div>
 
   <script>
